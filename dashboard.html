@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LASU Student Portal · Dashboard</title>
+  <link rel="icon" href="assets/lasu-logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="logo.js"></script>
+</head>
+<body class="app-body">
+  <!-- Top bar with logo at the upper left -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/lasu-logo.jpeg" data-logo alt="Lagos State University logo" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-title">Lagos State University</span>
+        <span class="brand-sub">Student Portal</span>
+      </div>
+    </div>
+    <div class="topbar-user">
+      <img id="topAvatar" src="assets/lasu-logo.jpeg" data-logo alt="Profile" class="top-avatar" />
+      <span id="welcomeName">Shittu Quadri Adeshina</span>
+      <button id="logoutBtn" class="btn-ghost">Logout</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav>
+        <a href="#overview" class="nav-link active" data-view="overview">Overview</a>
+        <a href="#courses" class="nav-link" data-view="courses">Courses</a>
+        <a href="#materials" class="nav-link" data-view="materials">Materials</a>
+        <a href="#exams" class="nav-link" data-view="exams">Exam Questions</a>
+        <a href="#assignments" class="nav-link" data-view="assignments">Assignments</a>
+        <a href="#results" class="nav-link" data-view="results">Results</a>
+        <a href="#fees" class="nav-link" data-view="fees">Fees</a>
+        <a href="#profile" class="nav-link" data-view="profile">Profile</a>
+        <a href="#settings" class="nav-link" data-view="settings">Settings</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <!-- Overview -->
+      <section id="overview" class="view active">
+        <h1>Welcome back, <span id="overviewName">Shittu Quadri Adeshina</span></h1>
+        <div class="cards">
+          <div class="stat-card"><span class="stat-label">Current CGPA</span><span class="stat-value" id="statCgpa">—</span></div>
+          <div class="stat-card"><span class="stat-label">Registered Courses</span><span class="stat-value" id="statCourses">0</span></div>
+          <div class="stat-card"><span class="stat-label">Level</span><span class="stat-value" id="statLevel">—</span></div>
+          <div class="stat-card"><span class="stat-label">Pending Assignments</span><span class="stat-value" id="statAssignments">0</span></div>
+        </div>
+        <div class="panel">
+          <h2>Announcements</h2>
+          <ul class="list">
+            <li><strong>Course registration</strong> closes Friday. Manage yours on the Courses tab.</li>
+            <li><strong>Lecture materials</strong> can be uploaded and organised on the Materials tab.</li>
+            <li><strong>School fees</strong> receipts can be printed from the Fees tab.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Courses -->
+      <section id="courses" class="view">
+        <h1>My Courses</h1>
+        <div class="panel">
+          <h2>Add / Edit a Course</h2>
+          <form id="courseForm" class="inline-form">
+            <input type="hidden" id="courseId" />
+            <select id="courseLevel">
+              <option value="100">100 Level</option>
+              <option value="200">200 Level</option>
+              <option value="300">300 Level</option>
+              <option value="400" selected>400 Level</option>
+            </select>
+            <input type="text" id="courseCode" placeholder="Code (e.g. ISS 201)" required />
+            <input type="text" id="courseTitle" placeholder="Course title" required />
+            <input type="number" id="courseUnits" placeholder="Units" min="1" max="6" required />
+            <select id="courseStatus">
+              <option value="Registered">Registered</option>
+              <option value="Completed">Completed</option>
+              <option value="Pending">Pending</option>
+            </select>
+            <button type="submit" class="btn-primary slim" id="courseSubmitBtn">Add Course</button>
+            <button type="button" class="btn-ghost dark slim" id="courseCancelBtn" hidden>Cancel</button>
+          </form>
+        </div>
+        <div class="panel">
+          <table class="data-table">
+            <thead><tr><th>Level</th><th>Code</th><th>Course Title</th><th>Units</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="coursesBody"></tbody>
+          </table>
+          <p class="empty-note" id="coursesEmpty" hidden>No courses yet. Add one above.</p>
+        </div>
+      </section>
+
+      <!-- Materials -->
+      <section id="materials" class="view">
+        <h1>Course Materials</h1>
+        <div class="panel">
+          <h2>Add Material</h2>
+          <form id="materialForm" class="inline-form">
+            <input type="hidden" id="materialId" />
+            <input type="text" id="materialTitle" placeholder="Title (e.g. Week 3 Lecture Note)" required />
+            <input type="text" id="materialCourse" placeholder="Course code" required />
+            <input type="url" id="materialLink" placeholder="Link / URL (optional)" />
+            <button type="submit" class="btn-primary slim" id="materialSubmitBtn">Add Material</button>
+            <button type="button" class="btn-ghost dark slim" id="materialCancelBtn" hidden>Cancel</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div id="materialsList" class="item-grid"></div>
+          <p class="empty-note" id="materialsEmpty" hidden>No materials yet. Add one above.</p>
+        </div>
+      </section>
+
+      <!-- Exam Questions -->
+      <section id="exams" class="view">
+        <h1>Exam Questions</h1>
+        <div class="panel">
+          <h2>Add Exam Question</h2>
+          <form id="examForm" class="inline-form stacked">
+            <input type="hidden" id="examId" />
+            <div class="row-2">
+              <select id="examLevel">
+                <option value="100">100 Level</option>
+                <option value="200">200 Level</option>
+                <option value="300">300 Level</option>
+                <option value="400" selected>400 Level</option>
+              </select>
+              <input type="text" id="examCourse" placeholder="Course code (e.g. ISS 201)" required />
+              <input type="text" id="examTitle" placeholder="Question title / topic" required />
+            </div>
+            <textarea id="examBody" placeholder="Type the exam question here..." rows="4" required></textarea>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary slim" id="examSubmitBtn">Add Question</button>
+              <button type="button" class="btn-ghost dark slim" id="examCancelBtn" hidden>Cancel</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <div id="examsList" class="item-grid"></div>
+          <p class="empty-note" id="examsEmpty" hidden>No exam questions yet. Add one above.</p>
+        </div>
+      </section>
+
+      <!-- Assignments -->
+      <section id="assignments" class="view">
+        <h1>Assignments</h1>
+        <div class="panel">
+          <h2>Add Assignment</h2>
+          <form id="assignmentForm" class="inline-form">
+            <input type="hidden" id="assignmentId" />
+            <input type="text" id="assignmentTitle" placeholder="Assignment title" required />
+            <input type="text" id="assignmentCourse" placeholder="Course code" required />
+            <input type="date" id="assignmentDue" required />
+            <select id="assignmentStatus">
+              <option value="Pending">Pending</option>
+              <option value="Submitted">Submitted</option>
+            </select>
+            <button type="submit" class="btn-primary slim" id="assignmentSubmitBtn">Add Assignment</button>
+            <button type="button" class="btn-ghost dark slim" id="assignmentCancelBtn" hidden>Cancel</button>
+          </form>
+        </div>
+        <div class="panel">
+          <table class="data-table">
+            <thead><tr><th>Title</th><th>Course</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="assignmentsBody"></tbody>
+          </table>
+          <p class="empty-note" id="assignmentsEmpty" hidden>No assignments yet. Add one above.</p>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section id="results" class="view">
+        <h1>Academic Results</h1>
+        <p class="results-legend">Status: C = Compulsory · R = Required · E = Elective &nbsp;|&nbsp; Grade from GP (5=A, 4=B, 3=C, 2=D, 1=E, 0=F)</p>
+        <div id="resultsContainer"></div>
+        <p class="empty-note" id="resultsEmpty" hidden>No results available yet.</p>
+      </section>
+
+      <!-- Fees -->
+      <section id="fees" class="view">
+        <h1>Fees</h1>
+        <p class="results-legend">Tuition fee: &#8358;90,000 per session.</p>
+        <div class="panel">
+          <table class="data-table">
+            <thead><tr><th>Session</th><th>Level</th><th>Description</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="feesBody"></tbody>
+          </table>
+          <p class="empty-note" id="feesEmpty" hidden>No fee records yet.</p>
+          <p class="panel-note">Total billed: <strong id="feesTotal">&#8358;0</strong> &nbsp;·&nbsp; Total paid: <strong id="feesPaid">&#8358;0</strong> &nbsp;·&nbsp; Outstanding: <strong id="feesOutstanding">&#8358;0</strong></p>
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section id="profile" class="view">
+        <h1>Profile</h1>
+        <div class="panel profile">
+          <div class="avatar-wrap">
+            <img id="profileAvatar" src="assets/lasu-logo.jpeg" data-logo alt="Profile picture" class="avatar" />
+            <label class="avatar-upload">
+              Change picture
+              <input type="file" id="avatarInput" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="profile-fields">
+            <div><span class="pf-label">Full Name</span><span id="pfName" class="pf-value">—</span></div>
+            <div><span class="pf-label">Matric Number</span><span id="pfMatric" class="pf-value">—</span></div>
+            <div><span class="pf-label">Discipline</span><span id="pfDiscipline" class="pf-value">—</span></div>
+            <div><span class="pf-label">Faculty</span><span id="pfFaculty" class="pf-value">—</span></div>
+            <div><span class="pf-label">Department</span><span id="pfDept" class="pf-value">—</span></div>
+            <div><span class="pf-label">Unit</span><span id="pfUnit" class="pf-value">—</span></div>
+            <div><span class="pf-label">Level</span><span id="pfLevel" class="pf-value">—</span></div>
+            <div><span class="pf-label">Year of Entry</span><span id="pfEntry" class="pf-value">—</span></div>
+            <div><span class="pf-label">Email</span><span id="pfEmail" class="pf-value">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="settings" class="view">
+        <h1>Settings</h1>
+        <div class="panel" style="max-width:460px;">
+          <h2>Change Password</h2>
+          <form id="passwordForm">
+            <label for="currentPassword">Current Password</label>
+            <input type="password" id="currentPassword" required />
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" minlength="4" required />
+            <label for="confirmPassword">Confirm New Password</label>
+            <input type="password" id="confirmPassword" minlength="4" required />
+            <button type="submit" class="btn-primary">Update Password</button>
+            <p id="passwordMsg" class="form-msg" role="alert"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

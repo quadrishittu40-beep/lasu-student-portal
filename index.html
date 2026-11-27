@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LASU Student Portal · Sign In</title>
+  <link rel="icon" href="assets/lasu-logo.jpeg" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="logo.js"></script>
+</head>
+<body class="auth-body">
+  <!-- Top bar with logo at the upper left -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/lasu-logo.jpeg" data-logo alt="Lagos State University logo" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-title">Lagos State University</span>
+        <span class="brand-sub">Student Portal</span>
+      </div>
+    </div>
+    <div class="topbar-motto">For Truth and Service</div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card">
+      <img src="assets/lasu-logo.jpeg" data-logo alt="LASU" class="auth-card-logo" />
+      <h1>Student Sign In</h1>
+      <p class="auth-hint">Use your matric number and password to access your dashboard.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="matric">Matric Number</label>
+        <input type="text" id="matric" name="matric" placeholder="230125013" autocomplete="username" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+
+        <div class="form-row">
+          <label class="checkbox"><input type="checkbox" id="remember" /> Remember me</label>
+          <a href="#" class="link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+        <p id="loginError" class="form-error" role="alert"></p>
+      </form>
+
+      <p class="auth-foot">Need help? Contact the ICT Help Desk.</p>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    &copy; <span id="year"></span> Lagos State University · Ojo, Lagos
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
